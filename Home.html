@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:sans-serif;
+    list-style: none;
+    text-decoration: none;
+}
+a{
+    color: white;
+}
+.header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.3rem 4%;
+    height: 70px;
+    /* background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(50px); */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+.header::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(50px); 
+    z-index: -1;
+}
+.header::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background:linear-gradient(90deg, transparent,white,transparent);
+    transition: .3s;
+}
+.header:hover::after{
+    left: 100%;
+}
+.header img{
+width: 60px;
+height: 60px;
+}
+.navbar a{
+    font-size: 16px;
+    color:  white;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 13px;
+}
+.icon{
+    position: absolute;
+    right: 5%;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    display: none;
+}
+#check{
+    display: none;
+}
+.first{
+    width: 100%;
+    height: auto;
+    position: relative;
+    margin-top: 60px;
+}
+.first img{
+    width: 100%;
+    height: auto;
+}
+.first_text{
+    position: absolute;
+    top: 10px;
+    /* background-color: red; */
+    width:100%;
+    height: auto;
+}
+.first_text h1{
+    padding-top:50px;
+    color: white;
+    margin-left: 780px;
+    font-size: 30px;
+}
+.first_text h2{
+    margin-top: 10px;
+    font-size: 30px;
+    color: white;
+    margin-left: 830px;
+}
+.first_text h3{
+    padding-top: 30px;
+    font-size: 20px;
+    color: white;
+    margin-left: 760px;
+}
+.first_text h4{
+   margin-top: 10px;
+    font-size: 20px;
+    color: white;
+    margin-left: 850px;
+}
+.first button{
+    width: 150px;
+    height: 40px;
+    border: none;
+    margin-top: 30px;
+    margin-left: 930px;
+    cursor: pointer;
+}
+.first button:hover{
+    background-color: rgb(20, 20, 44);
+    color: white;
+} 
+.Latest_Articles{
+    width: 100%;
+    height: auto;
+    background-color: rgb(230, 229, 229);
+    margin-top: 70px;
+}
+.Latest_Articles h4{
+   font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+    margin-left: 45px;
+    padding-top: 60px;
+}
+.cards{
+    display: flex;
+    width: 100%;
+    height: auto;
+}
+.card{
+    width: 380px;
+    height: auto;
+    margin-left: 40px;
+    margin-top: 30px;
+}
+.card img{
+    width: 100%;
+    height: 250px;
+}
+.card button{
+    width: 100px;
+    height: 30px;
+    background-color: rgb(112, 18, 18);
+    color:  white;
+    font-size: 13px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    cursor: pointer;
+    margin-top: 20px;
+    border: none;
+}
+.card h3{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1px;
+    color: #000000;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin-top: 20px;
+}
+.card p{
+    font-family: "brother-1816", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin: 0px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin-top: 20px;
+}
+.card h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin-left: 1px;
+    padding-top: 20px;
+}
+
+
+
+.New-Arrivals{
+    width: 100%;
+    height: auto;
+}
+.New-Arrivals h4{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+    margin-left: 100px;
+    padding-top: 20px;
+}
+.New-Arrivals_cards{
+    width: 90%;
+    height: auto;
+    margin: auto;
+    display: flex;
+    margin-top: 40px;
+}
+.New-Arrivals_card{
+    width: auto;
+    height: auto;
+    margin: auto;
+}
+.New-Arrivals_card img{
+    width: auto;
+    height: auto;
+}
+.New-Arrivals_card h1{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 17px;
+    color: rgb(44, 44, 44);
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+
+.Trending-Articles{
+    width: 100%;
+    height: auto;
+    /* background-color: red; */
+}
+.Trending-Articles h4{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 20px;
+        margin-left: 100px;
+        padding-top: 20px;
+}
+.Trending-Articles-cards{
+    display:flex;
+}
+.Trending-Articles-card{
+    width: 620px;
+    height: 730px;
+    margin-left: 100px;
+    margin-top: 30px;
+background-color: #eeedee;
+}
+.Trending-Articles-card1{
+    width: 500px;
+    height: 700px;
+    /* display: flex; */
+    margin-left: 30px;
+    margin-top: 30px;
+    background-color: #eeedee;
+}
+.Trending-Articles-card11{
+    width: 500px;
+    height: 330px;
+    /* border: 1px solid black; */
+    display: flex;
+}
+.Trending-Articles-card img{
+    width: 620px;
+    height: 400px;
+}
+.Trending-Articles-card button{
+    width: 100px;
+    height: 30px;
+    background-color: rgb(112, 18, 18);
+    color:  white;
+    font-size: 13px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: 20px;
+    border: none;
+}
+.Trending-Articles-card h3{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1px;
+    color: #000000;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin: 20px;
+}
+.Trending-Articles-card p{
+    font-family: "brother-1816", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin: 0px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin: 30px;
+}
+.Trending-Articles-card h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin-left: 30px;
+    padding-top: 20px;
+}
+.Trending-Articles-card12{
+width: 200px;
+height: 270px;
+/* border: 1px solid black; */
+margin-left:40px;
+margin-top:50px;
+}
+.Trending-Articles-card13{
+width: 200px;
+height: 270px;
+/* border: 1px solid black; */
+margin-top:50px;
+margin-left: 20px;
+}
+.Trending-Articles-card12 img{
+    width: 200px;
+    height: 140px;
+}
+.Trending-Articles-card12 h5{
+    font-family: 'Brother 1816';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #9D0000;
+}
+.Trending-Articles-card12 h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-size: 15px;
+    padding-top: 10px;
+    font-weight: 400;
+    margin-left: 1px;
+}
+.Trending-Articles-card12 h6{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin-top: 20px;
+}
+.Trending-Articles-card13 img{
+    width: 200px;
+    height: 140px;
+}
+.Trending-Articles-card13 h5{
+    font-family: 'Brother 1816';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #9D0000;
+}
+.Trending-Articles-card13 h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-size: 15px;
+    padding-top: 10px;
+    font-weight: 400;
+    margin-left: 1px;
+}
+.Trending-Articles-card13 h6{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+}
+
+
+
+.Featured-Video-Articles{
+    width: 100%;
+    height: auto;
+    background-color: rgb(32, 32, 32);
+}
+.Featured-Video-Articles h4{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 20px;
+        margin-left: 50px;
+        padding-top: 50px;
+        color: white;
+}
+.Featured-Video-Articles-cards{
+    display: flex;
+}
+.Featured-Video-Articles-card{
+    width: 700px;
+    height: 800px;
+    margin-left: 50px;
+    margin-top: 30px;
+    background-color: black;
+}
+.Featured-Video-Articles-card video{
+    width: 700px;
+}
+.Featured-Video-Articles-card h5{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 60px;
+    padding-top: 100px;
+}
+.Featured-Video-Articles-card h1{
+    margin-left: 60px;
+    margin-right: 30px;
+    padding-top: 30px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 25px;
+
+}
+.Featured-Video-Articles-card h6{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 60px;
+    padding-top: 50px;
+}
+.Featured-Video-Articles-card1{
+    width: 430px;
+    height: 800px;
+    margin-left: 40px;
+    margin-top: 30px;
+    /* border: 1px solid white; */
+}
+.Featured-Video-Articles-card1 video{
+    width:426px;
+}
+.Featured-Video-Articles-card1 h5{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 20px;
+    padding-top: 10px;
+}
+.Featured-Video-Articles-card1 h1{
+    margin-left: 20px;
+    margin-right: 20px;
+    padding-top: 10px;
+    font-weight: 400;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+
+}
+.Featured-Video-Articles-card1 h6{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 20px;
+    padding-top: 10px;
+}
+
+
+.Shop-by-brand h5{
+        font-size: 20px;
+        margin-left: 50px;
+        padding-top: 100px;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.Shop-by-brand-cards{
+    display: flex;
+}
+.Shop-by-brand-card{
+    width: 45%;
+    height: 400px;
+    /* border: 1px solid black; */
+    margin-left: 50px;
+    display: flex;
+}
+.Shop-by-brand-card11{
+    width: 45%;
+    height: 400px;
+    /* border: 1px solid black; */
+    display: flex;
+}
+.Shop-by-brand-card12{
+    margin-left: 10px;
+}
+.Shop-by-brand-card1{
+    width: 170px;
+    height: 100px;
+    margin-left: 10px;
+    margin-top: 30px;
+    box-shadow: 1px 1px gray;
+    cursor: pointer;
+    /* border: 1px solid red; */
+}
+.Shop-by-brand-card1 img{
+    width: 160px;
+    height:80px;
+}
+.Shop-by-brand button{
+    width: 100px;
+    height: 40px;
+    background-color: #646364;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    margin-left: 580px;
+    margin-top: 50px;
+    border: none;
+}
+.Shop-by-brand button:hover{
+    background-color: #000000;
+    color: white;
+}
+
+
+
+.Editors-Picks{
+    width: 100%;
+    height: auto;
+    position: relative;
+    margin-top: 50px;
+}
+.Editors-Picks img{
+width: 100%;
+height: auto;
+}
+.Editors-Picks_text{
+    width: 90%;
+    height: auto;
+    position: absolute;
+    top: 0px;
+   display: grid;
+   place-items: left;
+   margin-left: 50px;
+}
+.Editors-Picks_text h5{
+    font-size: 20px;
+    color: white;
+    margin-top: 100px;
+}
+.Editors-Picks_text h1{
+    font-size: 25px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 500;
+    color: white;
+    margin-top: 60px;
+}
+.Editors-Picks_text p{
+    font-weight: 500;
+    color: white;
+    margin-top: 20px;
+}
+.Editors-Picks_text h3{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-top: 120px;
+}
+.Editors-Picks_text button{
+    width: 100px;
+    height: 30px;
+    background-color: red;
+    color: white;
+    cursor: pointer;
+    border: none;
+    margin-top: 30px;
+} 
+.simplecards{
+    width: 100%;
+    height: auto;
+    display: flex;
+}
+.simplecard{
+    width: 400px;
+    height:150px;
+    margin-top: 50px;
+    border: 1px solid white;
+    margin-left: 25px;
+    display: flex;
+}
+.simplecard img{
+    width: 150px;
+    height:150px;
+}
+.simplecard h5{
+    color:  rgb(92, 39, 39);
+    margin-left: 20px;
+    padding-top: 20px;
+}
+.simplecard h4{
+    color: #474545;
+    margin-left: 20px;
+    padding-top: 6px;
+    margin-right: 5px;
+    font-size: 15px;
+}
+.simplecard h6{
+    color: #474545;
+    margin-left: 20px;
+    padding-top: 15px;
+    margin-right: 5px;
+    font-size: 15px;
+}
+
+.Ethos{
+    display: flex;
+    margin-top: 70px;
+}
+.Ethos-cards{
+    width: 550px;
+    height: 360px;
+    margin-left: 80px;
+    display: flex;
+}
+.Ethos-cards1{
+    width: 550px;
+    height: 360px;
+    margin-left: 50px;
+    display: flex;
+}
+.Ethos-cards img{
+    width: 240px;
+    height: 300px;
+}
+.Ethos-cards1 img{
+    width: 300px;
+    height: 300px;
+}
+.Ethos-cards-test h1{
+    margin-left: 30px;
+    padding-top: 30px;
+    font-size: 25px;
+}
+.Ethos-cards-test p{
+    margin-left: 30px;
+    padding-top: 20px;
+    font-size: 15px;
+}
+.Ethos-cards-test button img{
+    width: 100px;
+    height: 35px;
+}
+.Ethos-cards-test button{
+    margin-left: 30px;
+    margin-top: 30px;
+    border: none;
+    cursor: pointer;
+    background-color: white;
+}
+
+.contact{
+    width: 100%;
+    height: 100px;
+    margin-top: 50px;
+    display: flex;
+    background-color: #000000;
+    border-bottom: 4px solid red;
+}
+.contact-1{
+   width: 400px;
+   height: 100px;
+}
+.contact-1 li{
+    color:  white;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+.contact-2{
+   width: 400px;
+   height: 100px;
+   margin-left: 50px;
+}
+.contact-2 li{
+    color:  white;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+.contact-3{
+   width: 400px;
+   height: 100px;
+   margin-left: 50px;
+}
+.contact-3 li{
+    color:  white;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+
+.footer-main{
+    width: 100%;
+    height: 350px;
+    background-color:  #e4e4e4;
+}
+.footer-main h4{
+    list-style: none;
+    font-size: 14px;
+    margin-left: 20px;
+    margin-top: 30px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer{
+    width: 100%;
+    height: 230px;
+    background-color: #e4e4e4;
+    display: flex;
+}
+.footer1{
+    width: 180px;
+    height: 180px;
+    margin-top: 50px;
+    margin-left: 50px;
+   
+}
+.footer2{
+    width: 180px;
+    height: 180px;
+    margin-top: 50px;
+    margin-left: 20px;
+   
+}
+.footer3{
+    width: 180px;
+    height: 180px;
+    margin-top: 50px;
+    margin-left: 20px;
+    
+}
+.footer4{
+    width: 180px;
+    height: 180px;
+    margin-top: 50px;
+    margin-left: 20px;
+}
+.footer5{
+    width: 380px;
+    height: 180px;
+    margin-top: 50px;
+    margin-left: 20px;
+   
+}
+#li{
+    font-size: 20px;
+    color: #000000;
+    font-weight: 600;
+}
+.footer1 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer2 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer3 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer4 li{
+    list-style: none;
+}
+.footer4 li img{
+ width: 130px;
+ height: 42px;
+ margin-top: 15px;
+
+}
+.footer5 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer5 input{
+    margin-top: 30px;
+    width: 200px;
+    height: 35px;
+    border: none;
+    padding-left: 10px;
+}
+.footer5 button{
+    margin-left: 10px;
+    width: 100px;
+    height: 35px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    background-color: #646364;
+
+}
+@media(max-width:992px){
+    .header{
+        padding: 1.3rem 5%;
+    }
+}
+@media(max-width:768px){
+    .icon{
+        display: inline-flex;
+
+    }
+    #check:checked~.icon #menu-icon{
+        display: none;
+    }
+    .icon #close-icon{
+        display: none;
+    }
+    #check:checked~.icon #close-icon{
+        display: block;
+    }
+    .navbar{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height:0;
+        background: rgba(0, 0, 0, -1);
+        backdrop-filter: blur(50px);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, -1);
+        overflow: hidden;
+        transition: .3s ease;
+
+    }
+    #check:checked~.navbar{
+        height: auto;
+    }
+    .navbar a{
+        display: block;
+        font-size: 1.1rem;
+        margin: 1.5rem 0;
+        text-align: center;
+        transform: translateY(-50px);
+        opacity: 0;
+        transition: .5s ease;
+    }
+    #check:checked~.navbar a{
+        transform: translateY(0);
+        transition-delay: calc(.15s * var(--i));
+        opacity: 1;
+    }
+    .first{
+        width: 100%;
+        height: auto;
+        margin-top: 60px;
+    }
+    .first_text{
+        position: absolute;
+        top: 0px;
+        /* background-color: red; */
+        width:100%;
+        height: auto;
+        place-items: center;
+    }
+    .first img{
+        width: 100%;
+        height:300px;
+    }
+    .first_text h1{
+        padding-top: 50px;
+        color: white;
+        font-size: 20px;
+        margin-left: 0px;
+       justify-content: center;
+       text-align: center;
+    }
+    .first_text h2{
+       margin-top: 10px;
+        font-size: 20px;
+        color: white;
+        margin-left: 0px;
+        justify-content: center;
+        text-align: center;
+    }
+    .first_text h3{
+        padding-top: 10px;
+        font-size: 17px;
+        color: white;
+        margin-left: 0px;
+        justify-content: center;
+        text-align: center;
+    }
+    .first_text h4{
+        padding-top: 6px;
+        font-size: 17px;
+        color: white;
+        margin-left: 0px;
+        justify-content: center;
+        text-align: center;
+    }
+    .first button{
+        width: 150px;
+        height: 40px;
+        border: none;
+        margin-top: 30px;
+        margin-left: 0px;
+        cursor: pointer;
+        justify-content: center;
+        text-align: center;
+    }
+    .Latest_Articles{
+        width: 100%;
+        height: auto;
+        background-color: rgb(230, 229, 229);
+        padding-top: 70px;
+        margin: auto;
+    }
+    .Latest_Articles h4{
+       font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 17px;
+        margin-left: 20px;
+        padding-top: 30px;
+    }
+    .cards{
+        flex-wrap: wrap;
+        width: 90%;
+        height: auto;
+        margin: auto;
+    }
+    .card{
+        width: 100%;
+        height: auto;
+        margin-left: 0px;
+        margin-top: 20px;
+    }
+    .card img{
+        width: 100%;
+        height: auto;
+    }
+    .card h4{
+        font-family: "mrs-eaves-xl-serif-narrow", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+        color: #646364;
+        margin-left: 1px;
+        padding-top: 20px;
+    }
+    .card h3{
+        margin: 10px;
+    }
+    .card button{
+        margin-left: 10px;
+    }
+    .card p{
+    margin: 10px;
+    }
+        
+.Shop-by-brand h5{
+    font-size: 20px;
+    margin-left: 0px;
+    padding-top: 60px;
+    text-align: center;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.Shop-by-brand-cards{
+flex-wrap: wrap;
+width: 100%;
+height: auto;
+}
+.Shop-by-brand-card{
+width: 100%;
+height: auto;
+/* border: 1px solid black; */
+margin-left: 0px;
+flex-wrap: wrap;
+}
+.Shop-by-brand-card11{
+width: 100%;
+height: auto;
+/* border: 1px solid black; */
+flex-wrap: wrap;
+}
+.Shop-by-brand-card12{
+margin-left: 0px;
+width: 100%;
+height: auto;
+}
+.Shop-by-brand-card1{
+width: 100%;
+height: auto;
+margin-left: 0px;
+margin-top: 30px;
+/* box-shadow: 1px 1px gray; */
+cursor: pointer;
+/* border: 1px solid red; */
+}
+.Shop-by-brand-card1 img{
+width: 100%;
+height:auto;
+}
+.Shop-by-brand button{
+width: 100px;
+height: 40px;
+background-color: #646364;
+color: white;
+font-family: Arial, Helvetica, sans-serif;
+cursor: pointer;
+margin-left: 0px;
+margin-top: 50px;
+display: grid;
+place-self: center;
+padding-top: 13px;
+border: none;
+}
+.Shop-by-brand button:hover{
+background-color: #000000;
+color: white;
+}
+
+.New-Arrivals{
+    width: 100%;
+    height: auto;
+}
+.New-Arrivals h4{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+    margin-left: 0px;
+    padding-top: 20px;
+    text-align: center;
+}
+.New-Arrivals_cards{
+    width: 90%;
+    height: auto;
+    margin: auto;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+.New-Arrivals_card{
+    width: auto;
+    height: auto;
+    margin: auto;
+}
+.New-Arrivals_card img{
+    width: auto;
+    height: auto;
+}
+.New-Arrivals_card h1{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 17px;
+    color: rgb(44, 44, 44);
+    text-align: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.Trending-Articles{
+    width: 100%;
+    height: auto;
+    /* background-color: red; */
+}
+.Trending-Articles h4{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 20px;
+        margin-left: 0px;
+        padding-top: 20px;
+        text-align: center;
+}
+.Trending-Articles-cards{
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+}
+.Trending-Articles-card{
+    width: 90%;
+    height: auto;
+    margin-left: 0px;
+    margin-top: 30px;
+    margin: auto;
+    background-color: #eeedee;
+}
+.Trending-Articles-card1{
+    width: 90%;
+    height: auto;
+    /* display: flex; */
+    margin-left: 0px;
+    margin-top: 30px;
+    background-color: #eeedee;
+    flex-wrap: wrap;
+    margin: auto;
+}
+.Trending-Articles-card11{
+    width: 100%;
+    height: auto;
+    /* border: 1px solid black; */
+    flex-wrap: wrap;
+}
+.Trending-Articles-card img{
+    width: 100%;
+    height: auto;
+}
+.Trending-Articles-card button{
+    width: 100px;
+    height: 30px;
+    background-color: rgb(112, 18, 18);
+    color:  white;
+    font-size: 13px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: 20px;
+    border: none;
+}
+.Trending-Articles-card h3{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1px;
+    color: #000000;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin: 20px;
+}
+.Trending-Articles-card p{
+    font-family: "brother-1816", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin: 0px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    margin: 30px;
+}
+.Trending-Articles-card h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin-left: 0px;
+    padding-top: 20px;
+}
+.Trending-Articles-card12{
+width: 100%;
+height: auto;
+/* border: 1px solid black; */
+margin-left:0px;
+margin-top:50px;
+}
+.Trending-Articles-card13{
+width: 100%;
+height:auto;
+/* border: 1px solid black; */
+margin-top:50px;
+margin-left: 0px;
+}
+.Trending-Articles-card12 img{
+    width: 100%;
+    height: auto;
+}
+.Trending-Articles-card12 h5{
+    font-family: 'Brother 1816';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #9D0000;
+}
+.Trending-Articles-card12 h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-size: 15px;
+    padding-top: 10px;
+    font-weight: 400;
+    margin-left: 1px;
+}
+.Trending-Articles-card12 h6{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+    margin-top: 20px;
+}
+.Trending-Articles-card13 img{
+    width: 100%;
+    height: auto;
+}
+.Trending-Articles-card13 h5{
+    font-family: 'Brother 1816';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #9D0000;
+}
+.Trending-Articles-card13 h4{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-size: 15px;
+    padding-top: 10px;
+    font-weight: 400;
+    margin-left: 1px;
+}
+.Trending-Articles-card13 h6{
+    font-family: "mrs-eaves-xl-serif-narrow", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: 20px;
+    letter-spacing: 0.1px;
+    color: #646364;
+}
+
+.Featured-Video-Articles{
+    width: 100%;
+    height: auto;
+    background-color: rgb(32, 32, 32);
+    display: grid;
+    place-items: center;
+}
+.Featured-Video-Articles h4{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 20px;
+        margin-left: 0px;
+        padding-top: 20px;
+        text-align: center;
+        color: white;
+}
+.Featured-Video-Articles-cards{
+ flex-wrap: wrap;
+ display: grid;
+ place-items: center ;
+}
+.Featured-Video-Articles-card{
+    width: 90%;
+    height: auto;
+    margin-left: 0px;
+    margin-top: 30px;
+    background-color: black;
+}
+.Featured-Video-Articles-card video{
+    width:100%;
+}
+.Featured-Video-Articles-card h5{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 0px;
+    text-align: center;
+    padding-top: 10px;
+}
+.Featured-Video-Articles-card h1{
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-top: 20px;
+    text-align: center;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 25px;
+
+}
+.Featured-Video-Articles-card h6{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 0px;
+    padding-top: 40px;
+    text-align: center;
+}
+.Featured-Video-Articles-card1{
+    width: 90%;
+    height: auto;
+    margin-left: 0px;
+    margin-top: 30px;
+    display: grid;
+    place-items: center;
+    place-self: center;
+    /* border: 1px solid white; */
+}
+.Featured-Video-Articles-card1 video{
+    width:100%;
+    height: auto;
+}
+.Featured-Video-Articles-card1 h5{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 0px;
+    padding-top: 10px;
+}
+.Featured-Video-Articles-card1 h1{
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-top: 10px;
+    font-weight: 400;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+
+}
+.Featured-Video-Articles-card1 h6{
+    font-family:monospace;
+    font-size: 14px;
+    color:  rgb(218, 215, 215);
+    font-weight: 400;
+    margin-left: 0px;
+    padding-top: 10px;
+}
+
+.Editors-Picks{
+    width: 100%;
+    height: auto;
+    position: relative;
+    margin-top: 50px;
+}
+.Editors-Picks img{
+width: 100%;
+height: auto;
+}
+.Editors-Picks_text{
+    width: 90%;
+    height: auto;
+    position: absolute;
+    top: 0px;
+   display: grid;
+   place-items: left;
+   margin-left: 50px;
+   display: none;
+}
+.simplecards{
+    width: 100%;
+    height: auto;
+   flex-wrap: wrap;
+   display: grid;
+   place-items: center;
+}
+.simplecard{
+    width: 90%;
+    height:auto;
+    margin-top: 50px;
+    border: 1px solid white;
+    margin-left: 0px;
+    flex-wrap: wrap;
+}
+.simplecard img{
+    width: 100%;
+    height:auto;
+}
+.simplecard h5{
+    color:  rgb(92, 39, 39);
+    margin-left: 0px;
+    padding-top: 20px;
+}
+.simplecard h4{
+    color: #474545;
+    margin-left: 0px;
+    padding-top: 6px;
+    margin-right: 0px;
+    font-size: 15px;
+}
+.simplecard h6{
+    color: #474545;
+    margin-left: 0px;
+    padding-top: 15px;
+    margin-right: 0px;
+    font-size: 15px;
+}
+
+.Ethos{
+    flex-wrap: wrap;
+    margin-top: 70px;
+    display: grid;
+    place-items: center;
+}
+.Ethos-cards{
+    width: 90%;
+    height: auto;
+    margin-left: 0px;
+    flex-wrap: wrap;
+}
+.Ethos-cards1{
+    width: 100%;
+    height: auto;
+    margin-left: 0px;
+    flex-wrap: wrap;
+}
+.Ethos-cards img{
+    width: 100%;
+    height: auto;
+}
+.Ethos-cards1 img{
+    width: 100%;
+    height: auto;
+}
+.Ethos-cards-test h1{
+    margin-left: 10px;
+    padding-top: 30px;
+    margin-right: 10px;
+    font-size: 25px;
+}
+.Ethos-cards-test p{
+    margin-left: 10px;
+    margin-right: 10px;
+    padding-top: 20px;
+    font-size: 15px;
+}
+.Ethos-cards-test button img{
+    width: 100px;
+    height: 35px;
+}
+.Ethos-cards-test button{
+    margin-left: 20px;
+    margin-top: 30px;
+    border: none;
+    cursor: pointer;
+    background-color: white;
+}
+
+.contact{
+    width: 100%;
+    height: auto;
+    margin-top: 50px;
+    flex-wrap: wrap;
+    background-color: #000000;
+    border-bottom: 4px solid red;
+}
+.contact-1{
+   width:  auto;
+   height: auto;
+}
+.contact-1 li{
+    color:  white;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+.contact-2{
+   width: auto;
+   height: auto;
+   margin-left: 30px;
+}
+.contact-2 li{
+    color:  white;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+.contact-3{
+   width: auto;
+   height: auto;
+   margin-left: 30px;
+}
+.contact-3 li{
+    color:  white;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    list-style: none;
+}
+
+.footer-main{
+    width: 100%;
+    height: auto;
+    background-color:  #e4e4e4;
+}
+.footer-main h4{
+    list-style: none;
+    font-size: 14px;
+    margin-left: 20px;
+    margin-top: 30px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer{
+    width: 100%;
+    height: auto;
+    background-color: #e4e4e4;
+    flex-wrap: wrap;
+}
+.footer1{
+    width: auto;
+    height: auto;
+    margin-top: 50px;
+    margin-left: 20px;
+   
+}
+.footer2{
+    width: auto;
+    height:auto;
+    margin-top: 50px;
+    margin-left: 20px;
+   
+}
+.footer3{
+    width: auto;
+    height:auto;
+    margin-top: 50px;
+    margin-left: 20px;
+    
+}
+.footer4{
+    width: auto;
+    height:auto;
+    margin-top: 50px;
+    margin-left: 20px;
+}
+.footer5{
+    width: auto;
+    height:auto;
+    margin-top: 50px;
+    margin-left: 20px;
+   
+}
+#li{
+    font-size: 20px;
+    color: #000000;
+    font-weight: 600;
+}
+.footer1 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer2 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer3 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer4 li{
+    list-style: none;
+}
+.footer4 li img{
+ width: 130px;
+ height: 42px;
+ margin-top: 15px;
+
+}
+.footer5 li{
+    list-style: none;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight:500;
+    color: #2c2c2c;
+}
+.footer5 input{
+    margin-top: 30px;
+    width: 200px;
+    height: 35px;
+    border: none;
+    padding-left: 10px;
+}
+.footer5 button{
+    margin-left: 10px;
+    width: 100px;
+    height: 35px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    background-color: #646364;
+
+}
+}
+    </style>
+</head>
+<body>
+    <div class="main">
+    <div id="navbar"></div>
+    <div class="first">
+        <img src="https://media.victorinox.com/transform/84cc6d57-0411-4d65-b80f-51782c1037ce/WAT_241992_LS_1-jpg?io=transform%3Afill&focuspoint=0.37%2C0.39&io=transform%3Afill%2Cwidth%3A1920%2Cheight%3A500&quality=80" alt="">
+        <div class="first_text">
+        <h1>Open-Worked Brilliance: Ulysse</h1>
+        <h2>Nardin's Blast Collection</h2>
+        <h3>How the distinctive framework of the skeletonised</h3>
+        <h4>display became such a success</h4>
+        <button>Discover Now</button>
+    </div>
+    </div>
+
+
+
+
+    
+    <div class="Latest_Articles">
+        <h4 id="Latest_Articles">LATEST ARTICLES</h4>
+        <div class="cards">
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf0bYiGBZ3jxKBzKTcAsfrdNNF0twfmtNsoA&s" alt="">
+                <button><a href="">ROUND-UP</a></button>
+                <h3>Evolution Of Fluid Timekeeping: Presenting The Finest H. Moser & Cie. Streamliner...</h3>
+                <p>Encompassing various complications within a distinctive cushion-shaped case, the H. Moser & Cie. Streamliner has had a rather incredible—albeit short—journey. Accolades and recognition received by H. Moser Streamliner watches along the way include</p> <br>
+                <hr>
+                <h4>August 8, 2024</h4>
+            </div>
+            <div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZhFdHGTX3aqhPF395KH-8bCjjbTcwQkKDElH86o7reQnhJUJvXUAbRdFN9Nko_CurZNw&usqp=CAU" alt="">
+<button><a href="">FEATURE</a></button>
+<h3>Ulysse Nardin Freak One: The Rise Of The Freaks</h3>
+<p>It is an irrefutable fact that the world we live in today, the very landscapes of art, music, cinema, technology, finance and even the culinary arts, have all been indelibly shaped by individuals that society once deemed Freaks. Because what else is a Freak</p><br>  <br><hr>
+<h4>August 8, 2024</h4>
+            </div>
+            <div class="card">
+<img src="https://images.pexels.com/photos/277319/pexels-photo-277319.jpeg?cs=srgb&dl=pexels-pixabay-277319.jpg&fm=jpg" alt="">
+<button><a href="">REVIEW</a></button>
+<h3>The Rolex Perpetual 1908 Shines The Spotlight On The Timeless Elegance Of Traditional...</h3>
+<p>At a time when ‘quiet luxury’ has become one of the staples of the luxury goods business, it comes as no surprise that the haute horlogerie industry, too, is embracing this with vigour. Brands are revisiting their roots to dole out vintage-inspired</p>  <br><hr>
+<h4>August 8, 2024</h4>
+            </div>
+        </div><br><br>
+    </div>
+        <hr><br><br>
+
+<div class="New-Arrivals">
+    <h4>NEW ARRIVALS</h4>
+    <div class="New-Arrivals_cards">
+        <div class="New-Arrivals_card">
+            <img src="https://cdn1.ethoswatches.com/media/catalog/product/cache/f0b79ae043f96db23a7b71063265844a/b/o/bovet-dimier-r12c2-0001.jpg?tr=w-182,h-277" alt="">
+            <h1>Bovet <br>
+                Dimier <br>
+                
+                ₹ 32,00,000</h1>
+        </div>
+        <div class="New-Arrivals_card">
+            <img src="https://cdn1.ethoswatches.com/media/catalog/product/cache/f0b79ae043f96db23a7b71063265844a/f/a/favre-leuba-sea-sky-revival-00-20212-112-05-105.jpg?tr=w-182,h-277" alt="">
+            <h1>Favre Leuba <br> 
+                Sea Sky <br>
+                
+                ₹ 3,80,000</h1>
+        </div>
+        <div class="New-Arrivals_card">
+            <img src="https://cdn1.ethoswatches.com/media/catalog/product/cache/f0b79ae043f96db23a7b71063265844a/a/r/arnold-son-astronomia-1-glbr-a01a-c282a.jpg?tr=w-182,h-277" alt="">
+            <h1>Arnold & Son <br>
+                Perpetual Moon <br>
+                
+                ₹ 36,00,000</h1>
+        </div>
+        <div class="New-Arrivals_card">
+            <img src="https://cdn1.ethoswatches.com/media/catalog/product/cache/f0b79ae043f96db23a7b71063265844a/f/a/favre-leuba-cheif-chronograph-00-20101-113-01-200.jpg?tr=w-182,h-277" alt="">
+            <h1>Favre Leuba <br>
+                Chief <br>
+                
+                ₹ 4,19,000</h1>
+        </div>
+        <div class="New-Arrivals_card">
+            <img src="https://cdn1.ethoswatches.com/media/catalog/product/cache/f0b79ae043f96db23a7b71063265844a/t/u/tudor-black-bay-m79030b-0002.jpg?tr=w-182,h-277" alt="">
+            <h1>Tudor <br>
+                Black Bay <br>
+                
+                ₹ 3,22,100</h1>
+        </div>
+        <div class="New-Arrivals_card">
+            <img src="https://cdn1.ethoswatches.com/media/catalog/product/cache/f0b79ae043f96db23a7b71063265844a/n/o/norqain-independence-nnt3200bc-p321-322chpr-20t.jpg?tr=w-182,h-277" alt="">
+            <h1>NORQAIN <br>
+                Independence <br>
+                
+                ₹ 6,33,000</h1>
+        </div>
+    </div>
+</div><br><br><br>
+<hr><br><br><br>
+
+
+
+
+        <div class="Trending-Articles" id="Trending-Articles">
+<h4>TRENDING ARTICLES</h4><br><br>
+<div class="Trending-Articles-cards">
+    <div class="Trending-Articles-card">
+        <img src="https://img.freepik.com/photos-premium/vieille-horloge-beau-fond-coucher-soleil_218381-18071.jpg" alt="">
+        <button>REVIEW</button>
+        <h3>Jacob & Co’s Bugatti Tourbillon: A Revolution In Design Integration...</h3>
+        <p>“I don’t want to be a product of my environment. I want my environment to be a product of me.” These words, uttered by one of my favourite characters, Frank Costello (played by Jack Nicholson) in Martin Scorsese’s 2006 film The Departed, could easily</p> <br>
+        <hr>
+        <h4>July 15, 2024</h4><br><br>
+    </div>
+    <div class="Trending-Articles-card1">
+        <div class="Trending-Articles-card11">
+<div class="Trending-Articles-card12">
+    <img src="https://img3.stockfresh.com/files/c/cookelma/m/62/5445194_stock-photo-vintage-pocket-watch.jpg" alt="">
+    <h5>REVIEW</h5>
+    <h4>Instrument Upgrade: Introducing The New Bell & Ross BR 03 Diver </h4>
+    <h6>July 28, 2024</h6>
+</div>
+<div class="Trending-Articles-card13">
+<img src="https://img3.stockfresh.com/files/c/cookelma/m/20/4659006_stock-photo-vintage-pocket-watch.jpg" alt="">
+<h5>SPOTLIGHT</h5>
+<h4>Inspired By The Courts Of Wimbledon: Norqain Wild One Skeleton Coral...</h4>
+<h6>June 23, 2024</h6>
+</div>
+    </div>
+        <div class="Trending-Articles-card11">
+<div class="Trending-Articles-card12">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnd-mgeUuPT9MU6jD6SPvmVp_l_efZh1N8k49Uc1jfwpoPMznZb-RWJdsTAYC9T-ZhoNE&usqp=CAU" alt="">
+    <h5>REVIEW</h5>
+    <h4>Instrument Upgrade: Introducing The New Bell & Ross BR 03 Diver </h4>
+    <h6>July 28, 2024</h6>
+</div>
+<div class="Trending-Articles-card13">
+<img src="https://png.pngtree.com/thumb_back/fh260/background/20230930/pngtree-a-vintage-quartz-pocket-watch-laying-on-sand-image_13343250.jpg" alt="">
+<h5>SPOTLIGHT</h5>
+<h4>Inspired By The Courts Of Wimbledon: Norqain Wild One Skeleton Coral...</h4>
+<h6>June 23, 2024</h6>
+</div>
+    </div>
+    </div>
+</div><br><br><br>
+        </div><br><br>
+
+
+
+
+        <div class="Featured-Video-Articles">
+            <h4 id="Featured-Video-Articles">Featured Video Articles</h4>
+            <div class="Featured-Video-Articles-cards">
+                <div class="Featured-Video-Articles-card">
+                 <video controls loop src="vid.mp4"></video>
+                 <h5>Feature</h5> 
+                 <h1>Celebrating 55 Years Since Humankind Set Foot On The Moon, With The Omega Speedmaster—...</h1>
+                 <h6>July 14, 2024</h6>  <br><br>
+                </div>
+                <div class="Featured-Video-Articles-card1">
+                    <video controls loop src="https://v.ftcdn.net/01/10/01/96/700_F_110019637_1QmTVVcP2QPY41MYv3EbTkjaczquYbEQ_ST.mp4"></video>
+                    <h5>Q&A</h5> 
+                    <h1>H. Moser’s Chief Talks About Watches That Can Also Very Much Speak For Themselves</h1>
+                    <h6>May 16, 2024</h6> <br><br>
+                    <video controls loop src="clip.mp4"></video>
+                    <h5>SPOTLIGHT</h5> 
+                    <h1>Omega Turn Paris Into A Playground For Athletes In Their Olympics 2024 Ad Campaign</h1>
+                    <h6>June 20, 2024</h6> 
+                </div>
+            </div><br><br><br>
+        </div>
+
+
+
+
+        <div class="Shop-by-brand">
+            <h5 id="Shop-by-brand">Shop by brand</h5>
+            <div class="Shop-by-brand-cards">
+            <div class="Shop-by-brand-card">
+                <div class="Shop-by-brand-card12">
+<div class="Shop-by-brand-card1">
+    <img src="data:image/jpeg;base64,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" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="data:image/png;base64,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" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSQhPMVoBl15q6vftvlkH0DymC2Na7xG2eVA&s" alt="">
+</div>
+</div>
+                <div class="Shop-by-brand-card12">
+<div class="Shop-by-brand-card1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlSF_utJ_cUVhlSUVpyyfSKeVKcAidLBD_4Q&s" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://1000logos.net/wp-content/uploads/2019/06/Breitling-Logo-1.jpg" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://www.thelogocreative.co.uk/wp-content/uploads/citizen-min.jpg" alt="">
+</div>
+</div>
+                <div class="Shop-by-brand-card12">
+<div class="Shop-by-brand-card1">
+    <img src="https://www.thelogocreative.co.uk/wp-content/uploads/Seiko-min.jpg" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://www.thelogocreative.co.uk/wp-content/uploads/Movado-min.jpg" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://www.thelogocreative.co.uk/wp-content/uploads/Longines-min.jpg" alt="">
+</div>
+</div>
+            </div>
+            <div class="Shop-by-brand-card11">
+                <div class="Shop-by-brand-card12">
+<div class="Shop-by-brand-card1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwE-1ZiyDRPe7LWOKZReIL4NNKkT5vA8Mwxw&s" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://www.thelogocreative.co.uk/wp-content/uploads/Longines-min.jpg" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXPtaPWjBPzS8TrEFSzderv5LqrqhKlEn80g&s" alt="">
+</div>
+</div>
+                <div class="Shop-by-brand-card12">
+<div class="Shop-by-brand-card1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_vy9x1fmU2OElKNq8EBgc-OfSK5Mq4HCrlg&s" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3KXmSbHCY39mzv5on2-pAl84m7F6MYrIKgw&s" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTseQWYcm9x_1_bo1xNbDM-QaMXDetSUaNLwg&s" alt="">
+</div>
+</div>
+                <div class="Shop-by-brand-card12">
+<div class="Shop-by-brand-card1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTlARP3fxdai6yU2DHf91jvaJyqIIwHN4wUA&s" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1vhNCVq-aOzEuxOD95sTmL860APuAs4-zcA&s" alt="">
+</div>
+<div class="Shop-by-brand-card1">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8jnY10ZgIYa6czO0w6sTE7-UlpfpNdR4c6g&s" alt="">
+</div>
+</div>
+            </div>
+            </div>
+            <button>MORE</button>
+        </div>
+
+
+
+        <div class="Editors-Picks">
+<img src="https://png.pngtree.com/thumb_back/fh260/back_our/20190621/ourmid/pngtree-tmall-taobao-digital-smart-watch-banner-image_191292.jpg" alt="" id="Editors-Picks">
+<div class="Editors-Picks_text">
+    <h5>Editor's Picks</h5>
+    <button>REVIEW</button>
+    <h1>Baume & Mercier Enhance The Classima Line With Three Vibrant...</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias et ipsa eveniet animi ratione, delectus enim nisi facere ducimus iure, corporis blanditiis porro eligendi maxime? Culpa veniam quia quasi! Illo.</p>
+    <h3>July 23,2024</h3>
+</div>
+        </div>
+        <div class="simplecards">
+            <div class="simplecard">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdsgO2wKlZhHVv7P1iWLWp94jFsaEx_V0oYE9mWPM7YkrUIjZErUbxQBJCtaPGgPxDP2Y&usqp=CAU" alt="">
+                <div class="text">
+                <h5>REVIEW</h5>
+                <h4>Explore The World Of Radical Watchmaking With The Armin Strom One Week Limited-</h4>
+                <h6>July 3, 2024</h6>
+            </div>
+            </div>
+            <div class="simplecard">
+<img src="https://png.pngtree.com/background/20230425/original/pngtree-antique-pocket-watch-and-purse-wallpaper-picture-image_2472621.jpg" alt="">
+<div class="text">
+    <h5>REVIEW</h5>
+    <h4>An Ode To Vintage Aviation Watches: The Longines Pilot Majetek</h4>
+    <h6>July 19, 2024</h6>
+</div>
+            </div>
+            <div class="simplecard">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzH-4GF7gjwDbP3lbhK9-SoVtWEwBx808rdBv2OnXQxu6e6TU6qHXHzxzvP9DphuDup1E&usqp=CAU" alt="">
+<div class="text">
+    <h5>SPOTLIGHT</h5>
+    <h4>To The Depths Of The Ocean And Beyond: Presenting The Doxa Sub 300T SharkHunter</h4>
+    <h6>July 29, 2024</h6>
+</div>
+            </div>
+        </div><br><br>
+        <hr>
+        <div class="Ethos">
+            <div class="Ethos-cards">
+                <img src="ethos-app.png" alt="">
+                <div class="Ethos-cards-test">
+<h1>Download the Ethos App Today</h1>
+<p>Unlock a new universe of time with the Ethos App. Enjoy our expert curation of luxury brands and keep up with the latest trends and releases from around the world.</p>
+<button><img src="App-Store-Play.png" alt=""></button>
+<button><img src="App-Store-iOS.png" alt=""></button>
+                </div>
+            </div>
+            <div class="Ethos-cards1">
+<img src="earth.jpg" alt="">
+                <div class="Ethos-cards-test">
+                    <h1>Download the Ethos App Today</h1>
+<p>Unlock a new universe of time with the Ethos App. Enjoy our expert curation of luxury brands and keep up with the latest trends and releases from around the world.</p>
+<button>kNOWN MORE ></button>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+
+ <script>
+            function loadNavbar() { 
+            fetch('navbar.html') 
+                .then(response => response.text()) 
+                .then(data => { 
+                    document.getElementById('navbar').innerHTML = data; 
+                }); 
+        } 
+        window.onload = loadNavbar; 
+
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer').innerHTML = data;
+            });
+
+ </script>
+</body>
+</html>

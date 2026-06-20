@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+   .contactmain{
+    width: 100%;
+    height: auto;
+    background-color: black;
+    padding-top: 60px;
+   }
+   .contactmain_cards{
+    width: 100%;
+    height: auto;
+    display: flex;
+    margin-top: 50px;
+   }
+   .contactmain_card{
+    width: 50%;
+    height: auto;
+   }
+   .contactmain_card img{
+    width: 100%;
+    height: auto;
+   }
+   .contactmain_card form{
+    width: 70%;
+    height: auto;
+    margin: auto;
+   }
+   .contactmain_card form h1{
+    color: white;
+    text-align: center;
+    justify-content: center;
+    font-size: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+   }
+   .contactmain_card form p{
+    color: white;
+    text-align: center;
+    justify-content: center;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    margin-top: 10px;
+   }
+   .contactmain_card form input{
+    width: 100%;
+    height: 40px;
+    margin-top: 30px;
+    background-color: black;
+    border: none;
+    border-bottom: 1px solid white;
+}
+.contactmain_card form input::placeholder {
+    color: white; 
+    opacity: 1; 
+}
+.contactmain_card form button{
+    width: 110px;
+    height: 40px;
+    background-color: white;
+    color: black;
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+}
+.contactmain_card form button:hover{
+    background-color: aquamarine;
+}
+@media(max-width:768px){
+    .contactmain_cards{
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+    margin-top: 50px;
+   }
+   .contactmain_card{
+    width: 100%;
+    height: auto;
+   }
+   .contactmain_card img{
+    width: 100%;
+    height: auto;
+   }
+   .contactmain_card form{
+    width: 90%;
+    height: auto;
+    margin: auto;
+   }
+   .contactmain_card form h1{
+    color: white;
+    text-align: center;
+    justify-content: center;
+    font-size: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+   }
+   .contactmain_card form p{
+    color: white;
+    text-align: center;
+    justify-content: center;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    margin-top: 10px;
+   }
+   .contactmain_card form input{
+    width: 100%;
+    height: 40px;
+    margin-top: 30px;
+    background-color: black;
+    border: none;
+    border-bottom: 1px solid white;
+}
+}
+    </style>
+</head>
+<body>
+    <div id="navbar"></div>
+ 
+    <div class="contactmain">
+<div class="contactmain_cards">
+    <div class="contactmain_card">
+<img src="https://st.depositphotos.com/1001877/3814/i/450/depositphotos_38143799-stock-photo-e-commerce-shopping-cart-with.jpg" alt="">
+    </div>
+    <div class="contactmain_card">
+       <form action="">
+        <h1>Contact us</h1>
+        <p>Planning to visit Indonesia soon? Get insider tips on where to go, things to do and find best deals for your next adventure.</p>
+        <input type="text" placeholder="Enter Your Name*"> <br>
+        <input type="text" placeholder="Enter Your Email*"> <br>
+        <input type="text" placeholder="Enter Your Phone No*"> <br>
+        <input type="text" placeholder="Enter Your address*"> <br>
+        <button>Submit</button><br><br><br>
+       </form>
+    </div>
+</div>
+    </div>
+
+<div id="footer"></div>    
+<script>
+        function loadNavbar() { 
+        fetch('navbar.html') 
+            .then(response => response.text()) 
+            .then(data => { 
+                document.getElementById('navbar').innerHTML = data; 
+            }); 
+    } 
+    window.onload = loadNavbar; 
+
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer').innerHTML = data;
+        });
+        const carousel = document.querySelector('.carousel');
+
+
+</script>
+</body>
+</html>
